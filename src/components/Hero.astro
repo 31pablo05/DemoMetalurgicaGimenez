@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import fondo from '../assets/obras/tent.jpg';
+import fondo from '../assets/obras/welder.jpg';
 import { empresa } from '../data/site';
 ---
 <section id="inicio" class="relative flex min-h-[min(100svh,920px)] items-center overflow-hidden">
-  <Image src={fondo} alt="Soldadores trabajando en una cañería de gran diámetro bajo carpa" class="absolute inset-0 h-full w-full object-cover object-[center_60%]" loading="eager" fetchpriority="high" widths={[768, 1280, 1920]} sizes="100vw" />
-  <div class="absolute inset-0 bg-linear-to-r from-acero-950/95 via-acero-950/75 to-acero-950/25"></div>
+  <Image src={fondo} alt="Soldador calificado con casco blanco trabajando en la brida de una cañería" class="absolute inset-y-0 right-0 h-full w-full object-cover object-[center_30%] lg:w-[58%] lg:object-top" loading="eager" fetchpriority="high" widths={[480, 720]} sizes="(min-width: 1024px) 58vw, 100vw" />
+  <div class="absolute inset-0 bg-acero-950/80 lg:bg-transparent lg:bg-linear-to-r lg:from-acero-950 lg:from-45% lg:via-acero-950/65 lg:via-58% lg:to-transparent"></div>
 
   <div class="relative mx-auto w-full max-w-7xl px-5 pt-32 pb-20 lg:px-8">
     <div class="max-w-3xl">
@@ -18,7 +18,7 @@ import { empresa } from '../data/site';
       </p>
       <div class="mt-10 flex flex-col gap-4 sm:flex-row">
         <a href="#contacto" class="btn bg-bordo text-white hover:bg-bordo-600">Solicitar cotización →</a>
-        <a href={empresa.presentacionPdf} class="btn border-[1.5px] border-white/50 text-white hover:border-bordo-claro hover:text-bordo-claro" download>Descargar presentación PDF</a>
+        <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noopener" class="btn border-[1.5px] border-white/50 text-white hover:border-whatsapp hover:text-whatsapp">Hablar por WhatsApp</a>
       </div>
     </div>
   </div>

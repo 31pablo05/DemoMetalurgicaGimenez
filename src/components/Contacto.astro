@@ -9,11 +9,6 @@ const campo = 'w-full border border-acero-700 bg-acero-850 p-4 text-sm text-whit
       <h2 class="titulo mt-4 text-4xl lg:text-5xl">¿Tenés una obra<br />o una parada de planta?</h2>
       <p class="mt-5 text-lg leading-relaxed text-acero-300">Contanos el trabajo y te respondemos con una cotización a la brevedad.</p>
 
-      <a href={empresa.presentacionPdf} download class="mt-8 flex items-center gap-4 border border-dashed border-acero-600 p-5 transition-colors hover:border-bordo-claro">
-        <span class="flex h-14 w-12 shrink-0 items-center justify-center bg-bordo text-xs font-extrabold text-white">PDF</span>
-        <span><b class="block">Presentación de empresa</b><span class="text-sm text-acero-300">Ficha para altas de proveedor y compras</span></span>
-      </a>
-
       <ul class="mt-8 space-y-2 text-acero-200">
         <li>📞 {empresa.telefono}</li>
         <li>✉️ <a href={`mailto:${empresa.email}`} class="hover:text-bordo-claro">{empresa.email}</a></li>
