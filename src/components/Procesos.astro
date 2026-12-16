@@ -9,14 +9,14 @@ import { procesos, garantias } from '../data/site';
       {procesos.map((p) => (
         <div class="bg-acero-800 px-8 py-10 transition-colors hover:bg-acero-850">
           <b class="font-display text-4xl font-extrabold tracking-tight text-white">{p.codigo}</b>
-          <i class="mt-1.5 mb-5 block text-xs font-semibold not-italic uppercase tracking-[0.12em] text-chispa">{p.nombre}</i>
+          <i class="mt-1.5 mb-5 block text-xs font-semibold not-italic uppercase tracking-[0.12em] text-bordo-claro">{p.nombre}</i>
           <p class="text-sm leading-relaxed text-acero-300">{p.texto}</p>
         </div>
       ))}
     </div>
     <ul class="reveal mt-9 flex flex-wrap gap-3.5">
       {garantias.map((g) => (
-        <li class="border border-acero-600 px-4 py-3 text-xs uppercase tracking-[0.08em] text-acero-200"><span class="text-chispa">✓</span> {g}</li>
+        <li class="border border-acero-600 px-4 py-3 text-xs uppercase tracking-[0.08em] text-acero-200"><span class="text-bordo-claro">✓</span> {g}</li>
       ))}
     </ul>
   </div>
