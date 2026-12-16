@@ -1,22 +1,22 @@
 ---
 import { empresa } from '../data/site';
-const campo = 'w-full border border-acero-700 bg-acero-850 p-4 text-sm text-white placeholder:text-acero-400 focus:border-chispa focus:outline-none';
+const campo = 'w-full border border-acero-700 bg-acero-850 p-4 text-sm text-white placeholder:text-acero-400 focus:border-bordo-claro focus:outline-none';
 ---
-<section id="contacto" class="border-t-4 border-chispa bg-acero-950 py-24 lg:py-28">
+<section id="contacto" class="border-t-4 border-bordo-claro bg-acero-950 py-24 lg:py-28">
   <div class="mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
     <div class="reveal">
       <span class="tag">Contacto</span>
       <h2 class="titulo mt-4 text-4xl lg:text-5xl">¿Tenés una obra<br />o una parada de planta?</h2>
       <p class="mt-5 text-lg leading-relaxed text-acero-300">Contanos el trabajo y te respondemos con una cotización a la brevedad.</p>
 
-      <a href={empresa.presentacionPdf} download class="mt-8 flex items-center gap-4 border border-dashed border-acero-600 p-5 transition-colors hover:border-chispa">
-        <span class="flex h-14 w-12 shrink-0 items-center justify-center bg-chispa text-xs font-extrabold text-acero-900">PDF</span>
+      <a href={empresa.presentacionPdf} download class="mt-8 flex items-center gap-4 border border-dashed border-acero-600 p-5 transition-colors hover:border-bordo-claro">
+        <span class="flex h-14 w-12 shrink-0 items-center justify-center bg-bordo text-xs font-extrabold text-white">PDF</span>
         <span><b class="block">Presentación de empresa</b><span class="text-sm text-acero-300">Ficha para altas de proveedor y compras</span></span>
       </a>
 
       <ul class="mt-8 space-y-2 text-acero-200">
         <li>📞 {empresa.telefono}</li>
-        <li>✉️ <a href={`mailto:${empresa.email}`} class="hover:text-chispa">{empresa.email}</a></li>
+        <li>✉️ <a href={`mailto:${empresa.email}`} class="hover:text-bordo-claro">{empresa.email}</a></li>
         <li>📍 {empresa.ubicacion}</li>
       </ul>
     </div>
@@ -37,7 +37,7 @@ const campo = 'w-full border border-acero-700 bg-acero-850 p-4 text-sm text-whit
       </select>
       <label class="sr-only" for="mensaje">Descripción del trabajo</label>
       <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Descripción del trabajo" class={`${campo} sm:col-span-2`}></textarea>
-      <button type="submit" class="btn bg-chispa text-acero-900 hover:bg-chispa-600">Enviar solicitud</button>
+      <button type="submit" class="btn bg-bordo text-white hover:bg-bordo-600">Enviar solicitud</button>
       <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noopener" class="btn bg-whatsapp text-white hover:brightness-95">WhatsApp</a>
     </form>
   </div>

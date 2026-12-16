@@ -22,11 +22,11 @@ const sectores = [
           <Image src={s.img} alt={s.alt} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[400, 700]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
           <div class="absolute inset-0 bg-linear-to-b from-transparent via-black/30 to-black/90"></div>
           <div class="relative p-7">
-            <span class="text-sm font-bold text-chispa">{s.n}</span>
+            <span class="text-sm font-bold text-bordo-claro">{s.n}</span>
             <h3 class="my-2 font-display text-2xl font-extrabold uppercase">{s.titulo}</h3>
             <p class="text-sm leading-relaxed text-acero-200">{s.texto}</p>
           </div>
-          <span class="absolute bottom-0 left-0 h-1 w-0 bg-chispa transition-all duration-500 group-hover:w-full"></span>
+          <span class="absolute bottom-0 left-0 h-1 w-0 bg-bordo-claro transition-all duration-500 group-hover:w-full"></span>
         </article>
       ))}
     </div>

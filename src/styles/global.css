@@ -16,20 +16,23 @@
   --color-acero-300: #9ea3a9;
   --color-acero-200: #c4c8cd;
 
-  --color-chispa: #ff6a13;
-  --color-chispa-600: #e85a08;
+  /* Bordó de marca (#6A0D23): fondos, botones y bloques de color con texto blanco */
+  --color-bordo: #6a0d23;
+  --color-bordo-600: #88112d; /* hover de botones */
+  /* Variante clara del mismo tono para texto, íconos y bordes finos sobre grafito (contraste AA 5:1) */
+  --color-bordo-claro: #e9496f;
   --color-whatsapp: #25d366;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-acero-900 text-[#e9eaec] font-sans antialiased; }
-  ::selection { @apply bg-chispa text-acero-900; }
+  ::selection { @apply bg-bordo text-white; }
 }
 
 @utility tag {
-  @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-chispa;
-  &::before { content: ""; @apply h-0.5 w-9 bg-chispa; }
+  @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-bordo-claro;
+  &::before { content: ""; @apply h-0.5 w-9 bg-bordo-claro; }
 }
 
 @utility titulo {
