@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import roof from '../assets/obras/roof.jpg';
+import motor from '../assets/obras/motor.jpg';
+import tank from '../assets/obras/tank.jpg';
+import elbow from '../assets/obras/elbow.jpg';
+import tower from '../assets/obras/tower.jpg';
+import field from '../assets/obras/field.jpg';
+import rack from '../assets/obras/rack.jpg';
+import galpon from '../assets/obras/galpon.jpg';
+import pipe from '../assets/obras/pipe.jpg';
+
+// cat: piping | industrial | estructuras
+const obras = [
+  { img: roof, cat: 'piping', titulo: 'Línea de cañería sobre cubierta', alt: 'Cañería montada sobre la cubierta de una planta' },
+  { img: motor, cat: 'industrial', titulo: 'Montaje de equipo en planta', alt: 'Motor industrial con cañerías de conexión' },
+  { img: tank, cat: 'industrial', titulo: 'Trabajo en tanque y conexiones', alt: 'Tanque con cañería y equipo de soldadura' },
+  { img: elbow, cat: 'piping', titulo: 'Curva de gran diámetro', alt: 'Curva de cañería de gran diámetro terminada' },
+  { img: tower, cat: 'estructuras', titulo: 'Estructura en altura', alt: 'Estructura metálica en altura sobre edificio' },
+  { img: field, cat: 'piping', titulo: 'Soldadura de cañería en campo', alt: 'Soldadores trabajando en cañería en campo abierto' },
+  { img: rack, cat: 'industrial', titulo: 'Rack de cañerías', alt: 'Soldador sobre rack de cañerías industriales' },
+  { img: pipe, cat: 'piping', titulo: 'Cañería de proceso en planta', alt: 'Tramo de cañería de proceso montado en planta' },
+  { img: galpon, cat: 'estructuras', titulo: 'Estructura fabricada en taller', alt: 'Estructura metálica larga en el patio del taller' },
+];
+const filtros = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'piping', label: 'Piping' },
+  { id: 'industrial', label: 'Industrial' },
+  { id: 'estructuras', label: 'Estructuras' },
+];
+---
+<section id="obras" class="bg-acero-900 py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <SectionHead tag="Obras" titulo="Trabajos realizados">
+      <div class="flex flex-wrap gap-2.5" role="group" aria-label="Filtrar obras">
+        {filtros.map((f, i) => (
+          <button data-filtro={f.id} aria-pressed={i === 0 ? 'true' : 'false'} class="filtro border border-acero-600 px-4 py-2.5 text-xs uppercase tracking-[0.08em] transition-colors hover:border-chispa aria-pressed:border-chispa aria-pressed:bg-chispa aria-pressed:font-bold aria-pressed:text-acero-900">{f.label}</button>
+        ))}
+      </div>
+    </SectionHead>
+
+    <div id="galeria" class="grid auto-rows-[260px] grid-cols-2 gap-4 lg:grid-cols-4">
+      {obras.map((o, i) => (
+        <figure data-cat={o.cat} class:list={['obra group relative overflow-hidden', i === 0 && 'col-span-2 row-span-2']}>
+          <Image src={o.img} alt={o.alt} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[400, 800, 1200]} sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'} />
+          <figcaption class="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-black/90 to-transparent p-5 text-sm font-semibold transition-transform duration-300 group-hover:translate-y-0">
+            <span class="block text-xs uppercase tracking-widest text-chispa">{o.cat}</span>{o.titulo}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('.filtro');
+  const obras = document.querySelectorAll<HTMLElement>('.obra');
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filtro;
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      obras.forEach((o, i) => {
+        const ver = f === 'todos' || o.dataset.cat === f;
+        o.classList.toggle('hidden', !ver);
+        // la primera foto grande solo en "Todos"
+        if (i === 0) o.classList.toggle('row-span-2', f === 'todos');
+      });
+    })
+  );
+</script>

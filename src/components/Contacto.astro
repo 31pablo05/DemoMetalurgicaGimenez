@@ -1,0 +1,64 @@
+---
+import { empresa } from '../data/site';
+const campo = 'w-full border border-acero-700 bg-acero-850 p-4 text-sm text-white placeholder:text-acero-400 focus:border-chispa focus:outline-none';
+---
+<section id="contacto" class="border-t-4 border-chispa bg-acero-950 py-24 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <div class="reveal">
+      <span class="tag">Contacto</span>
+      <h2 class="titulo mt-4 text-4xl lg:text-5xl">¿Tenés una obra<br />o una parada de planta?</h2>
+      <p class="mt-5 text-lg leading-relaxed text-acero-300">Contanos el trabajo y te respondemos con una cotización a la brevedad.</p>
+
+      <a href={empresa.presentacionPdf} download class="mt-8 flex items-center gap-4 border border-dashed border-acero-600 p-5 transition-colors hover:border-chispa">
+        <span class="flex h-14 w-12 shrink-0 items-center justify-center bg-chispa text-xs font-extrabold text-acero-900">PDF</span>
+        <span><b class="block">Presentación de empresa</b><span class="text-sm text-acero-300">Ficha para altas de proveedor y compras</span></span>
+      </a>
+
+      <ul class="mt-8 space-y-2 text-acero-200">
+        <li>📞 {empresa.telefono}</li>
+        <li>✉️ <a href={`mailto:${empresa.email}`} class="hover:text-chispa">{empresa.email}</a></li>
+        <li>📍 {empresa.ubicacion}</li>
+      </ul>
+    </div>
+
+    <form id="form-cotizacion" class="reveal grid grid-cols-1 gap-3.5 sm:grid-cols-2" data-wa={empresa.whatsapp}>
+      <label class="sr-only" for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" required placeholder="Nombre" class={campo} />
+      <label class="sr-only" for="empresa">Empresa</label>
+      <input id="empresa" name="empresa" placeholder="Empresa" class={campo} />
+      <label class="sr-only" for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="Email" class={campo} />
+      <label class="sr-only" for="telefono">Teléfono</label>
+      <input id="telefono" name="telefono" type="tel" placeholder="Teléfono" class={campo} />
+      <label class="sr-only" for="sector">Sector</label>
+      <select id="sector" name="sector" class={`${campo} sm:col-span-2`}>
+        <option value="">Sector</option>
+        <option>Naval</option><option>Industrial</option><option>Contratista</option><option>Piping</option>
+      </select>
+      <label class="sr-only" for="mensaje">Descripción del trabajo</label>
+      <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Descripción del trabajo" class={`${campo} sm:col-span-2`}></textarea>
+      <button type="submit" class="btn bg-chispa text-acero-900 hover:bg-chispa-600">Enviar solicitud</button>
+      <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noopener" class="btn bg-whatsapp text-white hover:brightness-95">WhatsApp</a>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Demo: el formulario arma el mensaje y abre WhatsApp.
+  // Para producción se puede cambiar por Formspree, Resend o un endpoint de Vercel.
+  const form = document.getElementById('form-cotizacion') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const texto = [
+      'Hola, quiero solicitar una cotización.',
+      `Nombre: ${d.get('nombre')}`,
+      d.get('empresa') && `Empresa: ${d.get('empresa')}`,
+      d.get('email') && `Email: ${d.get('email')}`,
+      d.get('telefono') && `Teléfono: ${d.get('telefono')}`,
+      d.get('sector') && `Sector: ${d.get('sector')}`,
+      `Trabajo: ${d.get('mensaje')}`,
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  });
+</script>

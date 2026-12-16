@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-white.png';
+import { nav } from '../data/site';
+---
+<header id="header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-colors duration-300">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="#inicio" aria-label="Metalúrgica Giménez, inicio">
+      <Image src={logo} alt="Metalúrgica Giménez" class="h-12 w-auto lg:h-14" widths={[240, 480]} sizes="240px" loading="eager" />
+    </a>
+
+    <nav class="hidden lg:block" aria-label="Principal">
+      <ul class="flex gap-9 text-sm uppercase tracking-[0.08em] text-acero-200">
+        {nav.map((item) => (
+          <li><a href={item.href} class="transition-colors hover:text-chispa">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="#contacto" class="btn hidden bg-chispa text-acero-900 hover:bg-chispa-600 lg:inline-flex">Solicitar cotización</a>
+
+    <button id="menu-btn" class="p-2 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+      <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+  </div>
+
+  <div id="menu-movil" class="hidden border-t border-white/10 bg-acero-950 lg:hidden">
+    <ul class="flex flex-col px-5 py-4 text-sm uppercase tracking-[0.08em]">
+      {nav.map((item) => (
+        <li><a href={item.href} class="block py-3 text-acero-200 hover:text-chispa">{item.label}</a></li>
+      ))}
+      <li class="pt-3"><a href="#contacto" class="btn w-full bg-chispa text-acero-900">Solicitar cotización</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('header')!;
+  const btn = document.getElementById('menu-btn')!;
+  const menu = document.getElementById('menu-movil')!;
+
+  const onScroll = () => header.classList.toggle('bg-acero-950/95', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('bg-acero-950', open);
+  });
+  menu.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })
+  );
+</script>

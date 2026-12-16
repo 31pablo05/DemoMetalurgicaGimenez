@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import industrial from '../assets/obras/rack.jpg';
+import naval from '../assets/obras/level.jpg';
+import contratistas from '../assets/obras/galpon.jpg';
+import piping from '../assets/obras/pipe.jpg';
+
+const sectores = [
+  { n: '01', titulo: 'Industrial', texto: 'Montaje y mantenimiento en planta, estructuras y equipos.', img: industrial, alt: 'Soldador trabajando sobre un rack de cañerías industriales' },
+  { n: '02', titulo: 'Naval', texto: 'Reparaciones y fabricación con calificación para alta exigencia.', img: naval, alt: 'Soporte de cañería soldado y nivelado' },
+  { n: '03', titulo: 'Contratistas', texto: 'Equipos de soldadura y montaje para obras de terceros.', img: contratistas, alt: 'Estructura metálica de gran longitud fabricada en taller' },
+  { n: '04', titulo: 'Piping', texto: 'Cañerías de proceso, vapor, agua y gas, de punta a punta.', img: piping, alt: 'Tramo de cañería de proceso montado en planta' },
+];
+---
+<section id="servicios" class="bg-acero-900 py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <SectionHead tag="Servicios" titulo="Sectores que<br>atendemos" texto="Fabricación, montaje y mantenimiento para plantas industriales, buques, contratistas y redes de cañerías." />
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {sectores.map((s) => (
+        <article class="reveal group relative flex h-[440px] items-end overflow-hidden">
+          <Image src={s.img} alt={s.alt} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" widths={[400, 700]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+          <div class="absolute inset-0 bg-linear-to-b from-transparent via-black/30 to-black/90"></div>
+          <div class="relative p-7">
+            <span class="text-sm font-bold text-chispa">{s.n}</span>
+            <h3 class="my-2 font-display text-2xl font-extrabold uppercase">{s.titulo}</h3>
+            <p class="text-sm leading-relaxed text-acero-200">{s.texto}</p>
+          </div>
+          <span class="absolute bottom-0 left-0 h-1 w-0 bg-chispa transition-all duration-500 group-hover:w-full"></span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

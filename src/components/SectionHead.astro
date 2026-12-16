@@ -1,0 +1,12 @@
+---
+interface Props { tag: string; titulo: string; texto?: string }
+const { tag, titulo, texto } = Astro.props;
+---
+<div class="reveal mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+  <div>
+    <span class="tag">{tag}</span>
+    <h2 class="titulo mt-4 text-4xl lg:text-5xl" set:html={titulo} />
+  </div>
+  {texto && <p class="max-w-md leading-relaxed text-acero-300">{texto}</p>}
+  <slot />
+</div>

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/obras/welder.jpg';
+import { empresa } from '../data/site';
+---
+<section id="empresa" class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-8 lg:py-28">
+  <div class="reveal">
+    <span class="tag">Empresa</span>
+    <h2 class="titulo mt-4 text-4xl lg:text-5xl">Personal calificado,<br />uniones que se pueden auditar</h2>
+    <p class="mt-6 text-lg leading-relaxed text-acero-200">{empresa.descripcion}</p>
+    <p class="mt-4 leading-relaxed text-acero-300">
+      Contamos con personal altamente capacitado y dominamos todos los procesos de soldadura, respaldados por sus respectivas calificaciones y procedimientos homologados para garantizar la máxima calidad, seguridad y trazabilidad en cada unión.
+    </p>
+  </div>
+  <div class="reveal relative">
+    <Image src={foto} alt="Soldador calificado trabajando en una brida de cañería" class="aspect-4/5 w-full object-cover lg:aspect-square" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" />
+    <div class="absolute -bottom-6 left-6 border-l-4 border-chispa bg-acero-950 px-6 py-5 shadow-2xl">
+      <b class="block font-display text-lg font-bold uppercase">Calidad · Seguridad · Trazabilidad</b>
+      <span class="text-sm text-acero-300">En cada unión que entregamos</span>
+    </div>
+  </div>
+</section>

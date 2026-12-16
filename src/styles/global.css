@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-acero-950: #0b0c0d;
+  --color-acero-900: #111315;
+  --color-acero-850: #16191c;
+  --color-acero-800: #181b1e;
+  --color-acero-700: #2a2e33;
+  --color-acero-600: #3a3f45;
+  --color-acero-400: #7d838a;
+  --color-acero-300: #9ea3a9;
+  --color-acero-200: #c4c8cd;
+
+  --color-chispa: #ff6a13;
+  --color-chispa-600: #e85a08;
+  --color-whatsapp: #25d366;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-acero-900 text-[#e9eaec] font-sans antialiased; }
+  ::selection { @apply bg-chispa text-acero-900; }
+}
+
+@utility tag {
+  @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-chispa;
+  &::before { content: ""; @apply h-0.5 w-9 bg-chispa; }
+}
+
+@utility titulo {
+  @apply font-display font-extrabold uppercase tracking-tight leading-[1.02];
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold uppercase tracking-wider transition-colors;
+}
+
+/* Aparición suave al hacer scroll */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
