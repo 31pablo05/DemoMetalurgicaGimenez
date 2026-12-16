@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-white.png';
+import logo from '../assets/logo-gimenez-horizontal-blanco.png';
 import { nav } from '../data/site';
 ---
 <header id="header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-colors duration-300">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
     <a href="#inicio" aria-label="Metalúrgica Giménez, inicio">
-      <Image src={logo} alt="Metalúrgica Giménez" class="h-12 w-auto lg:h-14" widths={[240, 480]} sizes="240px" loading="eager" />
+      <Image src={logo} alt="Metalúrgica Giménez" class="h-14 w-auto lg:h-16" widths={[180, 360, 540]} sizes="180px" loading="eager" />
     </a>
 
     <nav class="hidden lg:block" aria-label="Principal">
