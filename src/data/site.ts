@@ -16,7 +16,7 @@ export const empresa = {
     instagram: '#',
     maps: '#',
   },
-  presentacionPdf: '/presentacion-metalurgica-gimenez.pdf', // subir el PDF a /public
+  presentacionPdf: '/presentacion-metalurgica-gimenez.pdf', // todavía sin uso: subir el PDF a /public y volver a mostrar el botón
 };
 
 export const nav = [
